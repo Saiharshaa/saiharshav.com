@@ -109,24 +109,33 @@ h1 span{display:block}
 .hero .row{margin-top:28px}
 
 /* field card */
-.ground{position:relative;background:linear-gradient(180deg,var(--surface),var(--surface2));border:1px solid var(--line);border-radius:26px;padding:clamp(12px,1.6vw,20px);box-shadow:var(--lift)}
+.ground{position:relative;background:linear-gradient(180deg,var(--surface),var(--surface2));border:1px solid var(--line);border-radius:26px;padding:clamp(10px,1.2vw,14px);box-shadow:var(--lift)}
 .ground::before{content:"";position:absolute;inset:-1px;border-radius:27px;padding:1px;background:linear-gradient(140deg,var(--green),transparent 30%,transparent 70%,var(--green2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.55;pointer-events:none}
 figure{margin:0}
-svg.field{display:block;width:100%;height:auto;max-height:max(300px,calc(100vh - 310px));margin-inline:auto;overflow:visible}
+.stage{position:relative;aspect-ratio:800/620;width:min(100%,calc((100vh - 286px)*800/620));min-width:min(100%,420px);margin-inline:auto;border-radius:18px;overflow:hidden;background:#05090c;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease-out;will-change:transform}
+.stage::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(115% 95% at 50% 46%,transparent 58%,rgb(0 0 0/.6));box-shadow:inset 0 0 0 1px rgb(255 255 255/.08);pointer-events:none}
+.stage canvas,.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;top:12px;z-index:2;width:max-content;max-width:60%;white-space:nowrap;font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#e9f5ee;background:rgb(4 12 9/.6);border:1px solid rgb(255 255 255/.16);border-radius:999px;padding:5px 11px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hud.tl{left:12px;display:flex;gap:7px;align-items:center}
+.hud.tl i{width:7px;height:7px;border-radius:50%;background:#ff4d5e;animation:blink 1.4s steps(2) infinite}
+.hud.tr{right:12px;color:#e9c46a}
 .field a{cursor:pointer;text-decoration:none}
 .field a:focus{outline:none}
-.field text{font:600 21px var(--sans);fill:#fff;text-anchor:middle;paint-order:stroke;stroke:rgb(0 40 20/.35);stroke-width:3px}
-.field .pos{font:400 14.5px var(--mono);fill:rgb(255 255 255/.8);stroke-width:2px}
-.field .ball{fill:var(--red);stroke:#fff;stroke-width:2.5;transition:r .2s}
-.field .ring{fill:none;stroke:#fff;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
-.field a.on .ring{animation:ring 1.4s ease-out infinite}
-@keyframes ring{0%{opacity:.8;transform:scale(.6)}100%{opacity:0;transform:scale(1.9)}}
-.field a.on .ball,.field a:hover .ball{r:16}
-.field .ln{stroke:#fff;stroke-width:1.5;opacity:.3;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1s .3s ease-out forwards;transition:opacity .25s,stroke-width .25s}
-.field .ln.on{opacity:.95;stroke-width:2.5}
-@keyframes draw{to{stroke-dashoffset:0}}
-#shot{fill:#fff;opacity:0;filter:drop-shadow(0 0 6px #fff)}
-.board{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center;margin-top:12px;padding:13px 18px;border-radius:16px;background:#07120d;color:#e9f5ee;border:1px solid #1c3327;font-family:var(--mono)}
+.field .lb{fill:rgb(4 14 10/.76);stroke:rgb(255 255 255/.22);stroke-width:1;transition:stroke .2s,fill .2s}
+.field .nm{font:600 18px var(--sans);fill:#fff;text-anchor:middle}
+.field .ps{font:500 12px var(--mono);letter-spacing:.1em;fill:#e9c46a;text-anchor:middle}
+.field .fr{fill:rgb(212 42 58/.28);stroke:#ff5a6a;stroke-width:1.6;transition:fill .2s,stroke .2s}
+.field .fr2{fill:none;stroke:#fff;stroke-width:1.6;opacity:0;transform-box:fill-box;transform-origin:center}
+.field a.on .fr2{animation:ring 1.4s ease-out infinite}
+@keyframes ring{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(2.4)}}
+.field a.on .fr,.field a:hover .fr{fill:rgb(95 213 146/.34);stroke:#5fd592}
+.field a.on .lb,.field a:hover .lb{stroke:#5fd592;fill:rgb(6 32 19/.92)}
+#ball{fill:#fff;filter:drop-shadow(0 0 5px #fff);opacity:0}
+#bsh{fill:rgb(0 0 0/.42);opacity:0}
+#trail{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;opacity:0;transition:opacity .6s}
+.lamp{animation:flick 6s infinite}
+@keyframes flick{0%,46%,54%,100%{opacity:1}50%{opacity:.8}}
+.board{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center;margin-top:10px;padding:13px 18px;border-radius:16px;background:#07120d;color:#e9f5ee;border:1px solid #1c3327;font-family:var(--mono)}
 .board .who{display:flex;flex-direction:column;gap:3px}
 .board .who span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#e9c46a}
 .board .who strong{font:600 19px var(--head);letter-spacing:-.01em}
@@ -308,7 +317,6 @@ footer a:hover{color:var(--ink)}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stats div:nth-child(3){border-left:0}
   .stats div:nth-child(n+3){border-top:1px solid var(--line)}
-  .field text{font-size:25px}.field .pos{font-size:17px}
   .band .seam{opacity:.09}
 }
 @media(max-width:640px){
@@ -331,7 +339,6 @@ footer a:hover{color:var(--ink)}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .js .rise{opacity:1;transform:none}
-  .field .ln{stroke-dashoffset:0}
   .typed .caret{display:none}
 }
 </style>
@@ -372,32 +379,52 @@ footer a:hover{color:var(--ink)}
     </div>
   </div>
 
-  <figure class="ground">
-    <svg class="field" id="field" viewBox="0 0 720 640" role="group" aria-label="Cricket ground with six projects placed as fielders">
+  <figure class="ground" id="ground">
+   <div class="stage" id="stage">
+    <canvas id="crowd" aria-hidden="true"></canvas>
+    <svg class="field" id="field" viewBox="0 0 800 620" role="group" aria-label="A floodlit cricket stadium at night, with six projects placed as fielders">
       <defs>
-        <clipPath id="oval"><ellipse cx="360" cy="320" rx="348" ry="308"/></clipPath>
-        <radialGradient id="sun" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></radialGradient>
+        <clipPath id="fclip"><ellipse cx="400" cy="345" rx="308" ry="189"/></clipPath>
+        <radialGradient id="lit" cx="50%" cy="44%" r="66%"><stop offset="0" stop-color="#fffbe0" stop-opacity=".3"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#00140a" stop-opacity=".55"/></radialGradient>
+        <linearGradient id="clay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdb57c"/><stop offset="1" stop-color="#e6d19b"/></linearGradient>
+        <radialGradient id="flare"><stop offset="0" stop-color="#fffdf0" stop-opacity=".95"/><stop offset=".18" stop-color="#fff6cf" stop-opacity=".5"/><stop offset="1" stop-color="#fff6cf" stop-opacity="0"/></radialGradient>
+        <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
       </defs>
-      <ellipse cx="360" cy="320" rx="348" ry="308" fill="var(--turf)"/>
-      <g clip-path="url(#oval)" fill="var(--mow)"><rect x="0" width="80" height="640"/><rect x="160" width="80" height="640"/><rect x="320" width="80" height="640"/><rect x="480" width="80" height="640"/><rect x="640" width="80" height="640"/></g>
-      <ellipse cx="360" cy="320" rx="348" ry="308" fill="url(#sun)"/>
-      <ellipse cx="360" cy="320" rx="348" ry="308" fill="none" stroke="#fff" stroke-width="5"/>
-      <ellipse cx="360" cy="320" rx="172" ry="190" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="7 9" opacity=".65"/>
-      <g fill="none">
-        <path class="ln" data-l="latency-lab" d="M360 256L118 250"/><path class="ln" data-l="sre-bench" d="M360 256L238 96"/><path class="ln" data-l="signalsd" d="M360 256L488 96"/>
-        <path class="ln" data-l="logsense" d="M360 256L604 250"/><path class="ln" data-l="fix" d="M360 256L228 520"/><path class="ln" data-l="cricket-app" d="M360 256L496 520"/>
+      <g id="towers-back"></g>
+      <ellipse cx="400" cy="345" rx="317" ry="196" fill="#0a1310"/>
+      <g fill="none" stroke-width="9" opacity=".9">
+        <ellipse cx="400" cy="344" rx="315" ry="194" stroke="#1d6fd1" stroke-dasharray="44 88"/>
+        <ellipse cx="400" cy="344" rx="315" ry="194" stroke="#e9c46a" stroke-dasharray="44 88" stroke-dashoffset="-44"/>
+        <ellipse cx="400" cy="344" rx="315" ry="194" stroke="#d42a3a" stroke-dasharray="44 88" stroke-dashoffset="-88"/>
       </g>
-      <rect x="334" y="238" width="52" height="164" rx="2" fill="var(--strip)"/>
-      <g stroke="#fff" stroke-width="2.5"><path d="M328 256h64M328 384h64"/></g>
-      <g stroke="#5a3a16" stroke-width="3.5"><path d="M353 243v10M360 243v10M367 243v10M353 387v10M360 387v10M367 387v10"/></g>
-      <circle id="shot" cx="360" cy="256" r="7"/>
-      <a href="#latency-lab" data-for="latency-lab" data-x="118" data-y="250" data-pos="Point" data-name="latency-lab" data-num="125 ns" data-cap="to pass a message between two threads" aria-label="latency-lab, at point"><rect x="33" y="222" width="170" height="98" fill="transparent"/><circle class="ring" cx="118" cy="250" r="16"/><circle class="ball" cx="118" cy="250" r="13"/><text x="118" y="292">latency-lab</text><text class="pos" x="118" y="314">Point</text></a>
-      <a href="#sre-bench" data-for="sre-bench" data-x="238" data-y="96" data-pos="Third man" data-name="sre-bench" data-num="20 faults" data-cap="ways to break a server, to test AI agents" aria-label="sre-bench, at third man"><rect x="153" y="68" width="170" height="98" fill="transparent"/><circle class="ring" cx="238" cy="96" r="16"/><circle class="ball" cx="238" cy="96" r="13"/><text x="238" y="138">sre-bench</text><text class="pos" x="238" y="160">Third man</text></a>
-      <a href="#signalsd" data-for="signalsd" data-x="488" data-y="96" data-pos="Fine leg" data-name="signalsd" data-num="25,135" data-cap="company filings read and scored" aria-label="signalsd, at fine leg"><rect x="403" y="68" width="170" height="98" fill="transparent"/><circle class="ring" cx="488" cy="96" r="16"/><circle class="ball" cx="488" cy="96" r="13"/><text x="488" y="138">signalsd</text><text class="pos" x="488" y="160">Fine leg</text></a>
-      <a href="#logsense" data-for="logsense" data-x="604" data-y="250" data-pos="Square leg" data-name="logsense" data-num="0.83 F1" data-cap="at finding log failures, with no labelled examples" aria-label="logsense, at square leg"><rect x="519" y="222" width="170" height="98" fill="transparent"/><circle class="ring" cx="604" cy="250" r="16"/><circle class="ball" cx="604" cy="250" r="13"/><text x="604" y="292">logsense</text><text class="pos" x="604" y="314">Square leg</text></a>
-      <a href="#fix" data-for="fix" data-x="228" data-y="520" data-pos="Mid-off" data-name="FIX decoder" data-num="FIX 4.4" data-cap="the language of electronic trading, made readable" aria-label="FIX decoder, at mid-off"><rect x="143" y="492" width="170" height="98" fill="transparent"/><circle class="ring" cx="228" cy="520" r="16"/><circle class="ball" cx="228" cy="520" r="13"/><text x="228" y="562">FIX decoder</text><text class="pos" x="228" y="584">Mid-off</text></a>
-      <a href="#cricket-app" data-for="cricket-app" data-x="496" data-y="520" data-pos="Mid-on" data-name="Toss predictor" data-num="Bat or field?" data-cap="the call every captain has to make" aria-label="Toss predictor, at mid-on"><rect x="411" y="492" width="170" height="98" fill="transparent"/><circle class="ring" cx="496" cy="520" r="16"/><circle class="ball" cx="496" cy="520" r="13"/><text x="496" y="562">Toss predictor</text><text class="pos" x="496" y="584">Mid-on</text></a>
+      <ellipse cx="400" cy="345" rx="308" ry="189" fill="#1c6f3d"/>
+      <g id="mow" clip-path="url(#fclip)"></g>
+      <ellipse cx="400" cy="345" rx="308" ry="189" fill="url(#lit)"/>
+      <ellipse cx="400" cy="346.5" rx="299" ry="183" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="3"/>
+      <ellipse cx="400" cy="345" rx="299" ry="183" fill="none" stroke="#fff" stroke-width="2.6"/>
+      <ellipse cx="400" cy="346" rx="152" ry="93" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="5 8" opacity=".7"/>
+      <rect x="379" y="139" width="42" height="15" rx="2" fill="#f4f6f2" opacity=".92"/>
+      <rect x="370" y="541" width="60" height="19" rx="2" fill="#f4f6f2" opacity=".92"/>
+      <ellipse cx="400" cy="346" rx="34" ry="62" fill="#2a8a4c" opacity=".55"/>
+      <polygon points="389,300 411,300 416,394 384,394" fill="url(#clay)"/>
+      <ellipse cx="400" cy="309" rx="7" ry="5" fill="#a78c56" opacity=".55"/><ellipse cx="400" cy="383" rx="9" ry="6" fill="#a78c56" opacity=".55"/>
+      <g stroke="#fff" stroke-linecap="round"><path d="M386 307h28M389 302h22M381 386h38M385 392h30" stroke-width="1.5"/><path d="M391 300v9M409 300v9M387 384v10M413 384v10" stroke-width="1.1" opacity=".8"/></g>
+      <g stroke="#f6e7b0" stroke-width="1.5" stroke-linecap="round"><path d="M397.5 302v-7M400 302v-7M402.5 302v-7M396.8 392v-9M400 392v-9M403.2 392v-9"/></g>
+      <g id="extras"></g>
+      <ellipse id="bsh" rx="4.5" ry="1.8"/>
+      <path id="trail"/>
+      <a href="#latency-lab" data-for="latency-lab" data-x="152" data-y="318" data-pos="Point" data-name="latency-lab" data-num="125 ns" data-cap="to pass a message between two threads" aria-label="latency-lab, at point"><circle class="fr" cx="152" cy="318" r="10"/><text class="nm" x="152" y="348">latency-lab</text></a>
+      <a href="#sre-bench" data-for="sre-bench" data-x="252" data-y="222" data-pos="Third man" data-name="sre-bench" data-num="20 faults" data-cap="ways to break a server, to test AI agents" aria-label="sre-bench, at third man"><circle class="fr" cx="252" cy="222" r="10"/><text class="nm" x="252" y="252">sre-bench</text></a>
+      <a href="#signalsd" data-for="signalsd" data-x="548" data-y="222" data-pos="Fine leg" data-name="signalsd" data-num="25,135" data-cap="company filings read and scored" aria-label="signalsd, at fine leg"><circle class="fr" cx="548" cy="222" r="10"/><text class="nm" x="548" y="252">signalsd</text></a>
+      <a href="#logsense" data-for="logsense" data-x="648" data-y="318" data-pos="Square leg" data-name="logsense" data-num="0.83 F1" data-cap="at finding log failures, with no labelled examples" aria-label="logsense, at square leg"><circle class="fr" cx="648" cy="318" r="10"/><text class="nm" x="648" y="348">logsense</text></a>
+      <a href="#fix" data-for="fix" data-x="288" data-y="452" data-pos="Mid-off" data-name="FIX decoder" data-num="FIX 4.4" data-cap="the language of electronic trading, made readable" aria-label="FIX decoder, at mid-off"><circle class="fr" cx="288" cy="452" r="10"/><text class="nm" x="288" y="482">FIX decoder</text></a>
+      <a href="#cricket-app" data-for="cricket-app" data-x="512" data-y="452" data-pos="Mid-on" data-name="Toss predictor" data-num="Bat or field?" data-cap="the call every captain has to make" aria-label="Toss predictor, at mid-on"><circle class="fr" cx="512" cy="452" r="10"/><text class="nm" x="512" y="482">Toss predictor</text></a>
+      <circle id="ball" r="3.6"/>
+      <g id="towers-front"></g>
     </svg>
+    <div class="hud tl"><i></i>Live · Project XI</div>
+    <div class="hud tr" id="ballno">Ball 1 / 6</div>
+   </div>
     <figcaption class="board" aria-live="off">
       <div class="who"><span id="b-pos">Point</span><strong id="b-name">latency-lab</strong></div>
       <div class="num" id="b-num">125 ns</div>
@@ -646,21 +673,72 @@ footer a:hover{color:var(--ink)}
     setTimeout(tick,wait);
   })()}
 
-  // the field: a ball is hit to each fielder, and the scoreboard shows that project
-  var fielders=[].slice.call(d.querySelectorAll('#field a')),shot=$('shot'),cur=-1,timer,held=false;
+  // ---- the stadium -------------------------------------------------------
+  var stage=$('stage'),fsvg=$('field'),phone=matchMedia('(max-width:640px)').matches;
+  // one small player: shadows from four floodlights, legs, shirt, head, cap
+  function fig(x,y,k,cap,shirt,bat){
+    var o='<g>';
+    [[9,3],[-9,3],[8,-2.4],[-8,-2.4]].forEach(function(v){o+='<line x1="'+x+'" y1="'+y+'" x2="'+(x+v[0]*k)+'" y2="'+(y+v[1]*k)+'" stroke="#000" stroke-opacity=".2" stroke-width="'+(2.4*k)+'" stroke-linecap="round"/>'});
+    o+='<path d="M'+(x-1.9*k)+' '+y+'v'+(-6.5*k)+'M'+(x+1.9*k)+' '+y+'v'+(-6.5*k)+'" stroke="'+(shirt||'#f6f6f0')+'" stroke-width="'+(2.3*k)+'" stroke-linecap="round"/>';
+    o+='<rect x="'+(x-3.5*k)+'" y="'+(y-14.5*k)+'" width="'+(7*k)+'" height="'+(9.2*k)+'" rx="'+(2.6*k)+'" fill="'+(shirt||'#f6f6f0')+'"/>';
+    if(bat)o+='<path d="M'+(x+3*k)+' '+(y-9*k)+'l'+(6*k)+' '+(7.5*k)+'" stroke="#e2c58a" stroke-width="'+(2.4*k)+'" stroke-linecap="round"/>';
+    o+='<circle cx="'+x+'" cy="'+(y-17*k)+'" r="'+(2.8*k)+'" fill="#e3b089"/>';
+    o+='<path d="M'+(x-3*k)+' '+(y-17.6*k)+'a'+(3*k)+' '+(3*k)+' 0 0 1 '+(6*k)+' 0z" fill="'+cap+'"/>';
+    return o+'</g>';
+  }
+  // circular mowing pattern
+  var mow='';for(var m=8;m>0;m--)mow+='<ellipse cx="400" cy="345" rx="'+(m*38.5)+'" ry="'+(m*23.7)+'" fill="'+(m%2?'#237d45':'#1c6f3d')+'"/>';
+  $('mow').innerHTML=mow;
+  // the rest of both teams
+  $('extras').innerHTML=fig(400,288,1,'#d42a3a')+fig(383,284,1,'#d42a3a')+fig(403,306,1.05,'#14213d','#f6f6f0',1)+fig(415,388,1.1,'#14213d','#f6f6f0',1)
+    +fig(401,404,1.1,'#f2f2f2','#1b1f24')+fig(389,436,1.2,'#d42a3a')+fig(268,378,1.1,'#d42a3a')+fig(538,378,1.1,'#d42a3a');
+  // floodlight towers: pole, lamp head, flare and a beam down to the grass
+  function tower(hx,hy,by,k,t1,t2){
+    var o='<polygon points="'+hx+','+hy+' '+t1+' '+t2+'" fill="#fff8d6" opacity=".075" style="mix-blend-mode:screen"/>';
+    o+='<line x1="'+hx+'" y1="'+hy+'" x2="'+hx+'" y2="'+by+'" stroke="#34424e" stroke-width="'+(3.2*k)+'"/>';
+    o+='<circle cx="'+hx+'" cy="'+hy+'" r="'+(64*k)+'" fill="url(#flare)" style="mix-blend-mode:screen"/>';
+    o+='<rect x="'+(hx-21*k)+'" y="'+(hy-13*k)+'" width="'+(42*k)+'" height="'+(26*k)+'" rx="3" fill="#141c23" stroke="#3b4a57"/>';
+    for(var r=0;r<3;r++)for(var c=0;c<5;c++)o+='<circle class="lamp" style="animation-delay:'+((r*5+c)*.37).toFixed(2)+'s" cx="'+(hx-16*k+c*8*k)+'" cy="'+(hy-8*k+r*8*k)+'" r="'+(2.6*k)+'" fill="#fffbe6"/>';
+    return o;
+  }
+  $('towers-back').innerHTML=tower(120,54,138,.8,'250,430','560,255')+tower(680,54,138,.8,'550,430','240,255');
+  $('towers-front').innerHTML=tower(44,200,640,1.1,'330,235','440,480')+tower(756,200,640,1.1,'470,235','360,480');
+  // project fielders: a marked player and a name plate
+  var fielders=[].slice.call(fsvg.querySelectorAll('a'));
+  fielders.forEach(function(a){
+    var ds=a.dataset,x=+ds.x,y=+ds.y,nf=phone?25:18,pf=12,w=ds.name.length*nf*.57+28,h=phone?nf+15:nf+pf+19,top=y+13,lx=Math.max(8,Math.min(792-w,x-w/2)),cx=lx+w/2;
+    a.innerHTML='<rect x="'+(lx-4)+'" y="'+(y-34)+'" width="'+(w+8)+'" height="'+(h+50)+'" fill="transparent"/>'
+      +'<ellipse class="fr2" cx="'+x+'" cy="'+y+'" rx="15" ry="6"/><ellipse class="fr" cx="'+x+'" cy="'+y+'" rx="15" ry="6"/>'
+      +fig(x,y,1.4,'#d42a3a')
+      +'<rect class="lb" x="'+lx+'" y="'+top+'" width="'+w+'" height="'+h+'" rx="9"/>'
+      +'<text class="nm" style="font-size:'+nf+'px" x="'+cx+'" y="'+(top+nf+(phone?3:4))+'">'+ds.name+'</text>'
+      +(phone?'':'<text class="ps" x="'+cx+'" y="'+(top+nf+pf+11)+'">'+ds.pos.toUpperCase()+'</text>');
+  });
+  // a lofted shot: the ball rises and falls while its shadow runs along the grass
+  var ball=$('ball'),bsh=$('bsh'),trail=$('trail'),shotId=0;
+  function hitTo(x,y){
+    var id=++shotId,x0=403,y0=300,dist=Math.hypot(x-x0,y-y0),lift=26+dist*.3,dur=620+dist*1.5,t0=performance.now(),pts=[];
+    trail.style.transition='none';trail.style.opacity='.75';ball.style.opacity='1';bsh.style.opacity='1';
+    (function step(t){
+      if(id!==shotId)return;
+      var p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,1.6),gx=x0+(x-x0)*e,gy=y0+(y-y0)*e,hgt=lift*4*e*(1-e);
+      ball.setAttribute('cx',gx);ball.setAttribute('cy',gy-hgt-6*(1-e)*0-4);ball.setAttribute('r',3.2+hgt*.012);
+      bsh.setAttribute('cx',gx);bsh.setAttribute('cy',gy);
+      pts.push(gx.toFixed(1)+' '+(gy-hgt-4).toFixed(1));trail.setAttribute('d','M'+pts.join('L'));
+      if(p<1)requestAnimationFrame(step);
+      else{trail.style.transition='opacity .7s';trail.style.opacity='0';ball.style.opacity='0';bsh.style.opacity='0'}
+    })(t0);
+  }
+  var cur=-1,timer,held=false;
   function show(i,hit){
     if(i===cur)return;cur=i;var a=fielders[i],ds=a.dataset;
     fielders.forEach(function(f){f.classList.toggle('on',f===a)});
-    d.querySelectorAll('#field .ln').forEach(function(l){l.classList.toggle('on',l.dataset.l===ds.for)});
     $('b-pos').textContent=ds.pos;$('b-name').textContent=ds.name;$('b-num').textContent=ds.num;$('b-cap').textContent=ds.cap;$('b-go').href='#'+ds.for;
+    $('ballno').textContent='Ball '+(i+1)+' / '+fielders.length;
     ['b-name','b-num','b-cap'].forEach(function(id){var e=$(id);e.classList.remove('swap');void e.offsetWidth;e.classList.add('swap')});
-    if(hit&&!still){
-      shot.style.transition='none';shot.style.transform='translate(0,0)';shot.style.opacity='1';void shot.getBoundingClientRect();
-      shot.style.transition='transform .6s cubic-bezier(.15,.7,.3,1),opacity .25s .5s';
-      shot.style.transform='translate('+(ds.x-360)+'px,'+(ds.y-256)+'px)';shot.style.opacity='0';
-    }
+    if(hit&&!still)hitTo(+ds.x,+ds.y);
   }
-  function cycle(){clearInterval(timer);if(still)return;timer=setInterval(function(){if(!held)show((cur+1)%fielders.length,true)},3000)}
+  function cycle(){clearInterval(timer);if(still)return;timer=setInterval(function(){if(!held&&!d.hidden)show((cur+1)%fielders.length,true)},3200)}
   fielders.forEach(function(a,i){
     var card=$(a.dataset.for);
     a.addEventListener('mouseenter',function(){held=true;show(i,true);card&&card.classList.add('on')});
@@ -669,6 +747,64 @@ footer a:hover{color:var(--ink)}
     a.addEventListener('blur',function(){held=false});
   });
   show(0,false);cycle();
+  // the whole ground tilts slightly towards the pointer
+  var ground=$('ground');
+  if(!still&&matchMedia('(hover:hover)').matches){
+    ground.addEventListener('pointermove',function(e){var r=stage.getBoundingClientRect();
+      stage.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*7).toFixed(2)+'deg');
+      stage.style.setProperty('--rx',((.5-(e.clientY-r.top)/r.height)*5).toFixed(2)+'deg')});
+    ground.addEventListener('pointerleave',function(){stage.style.setProperty('--rx','0deg');stage.style.setProperty('--ry','0deg')});
+  }
+  // stands and crowd, drawn on a canvas behind the pitch
+  (function(){
+    var cv=$('crowd'),ctx=cv.getContext('2d'),base=d.createElement('canvas'),W=0,H=0,seed=7,running=false,seen=true,flashes=[];
+    function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+    function P(t,a){return[400+(322+76*t)*Math.cos(a),343-25*t+(200+62*t)*Math.sin(a)]}
+    function E(c,t){c.ellipse(400,343-25*t,322+76*t,200+62*t,0,0,6.2832)}
+    function ringFill(c,t0,t1,col){c.beginPath();E(c,t1);E(c,t0);c.fillStyle=col;c.fill('evenodd')}
+    var cols=['#e8eef2','#d94452','#e9c46a','#5b8def','#9fb3c8','#f08a5d','#e8eef2'],dots=[],stars=[];
+    for(var i=0;i<3000;i++){
+      var row=Math.floor(rnd()*15),t=.05+row/15*.78,a=rnd()*6.2832;
+      if((a%(Math.PI/12))<.035)continue;
+      var q=P(t,a+ (row%2)*.004);dots.push({x:q[0],y:q[1],a:a,c:cols[Math.floor(rnd()*cols.length)],o:.3+rnd()*.38,s:(1.25+rnd()*.7)*(1+.35*Math.max(0,Math.sin(a)))});
+    }
+    for(i=0;i<110;i++)stars.push([rnd()*800,rnd()*150,rnd()]);
+    function paintBase(){
+      var c=base.getContext('2d');c.setTransform(W/800,0,0,H/620,0,0);
+      var g=c.createLinearGradient(0,0,0,620);g.addColorStop(0,'#03070d');g.addColorStop(.4,'#0b1823');g.addColorStop(1,'#04080b');c.fillStyle=g;c.fillRect(0,0,800,620);
+      stars.forEach(function(s){c.fillStyle='rgba(255,255,255,'+(.25+s[2]*.6)+')';c.fillRect(s[0],s[1],1+s[2]*.9,1+s[2]*.9)});
+      c.beginPath();c.ellipse(400,338,405,270,0,0,6.2832);c.fillStyle='#060b10';c.fill();
+      var tier=['#111e28','#172834','#13222d','#1b2e3a'];
+      for(var k=0;k<4;k++){ringFill(c,k/4*.86,(k+1)/4*.86,tier[k]);c.beginPath();E(c,(k+1)/4*.86);c.strokeStyle='rgba(255,255,255,.07)';c.lineWidth=1;c.stroke()}
+      c.strokeStyle='rgba(0,0,0,.4)';c.lineWidth=2.2;
+      for(var a=0;a<6.2832;a+=Math.PI/12){var p0=P(.01,a),p1=P(.86,a);c.beginPath();c.moveTo(p0[0],p0[1]);c.lineTo(p1[0],p1[1]);c.stroke()}
+      ringFill(c,.86,1,'#223442');
+      c.strokeStyle='rgba(255,255,255,.08)';c.lineWidth=1;
+      for(a=0;a<6.2832;a+=Math.PI/24){p0=P(.86,a);p1=P(1,a);c.beginPath();c.moveTo(p0[0],p0[1]);c.lineTo(p1[0],p1[1]);c.stroke()}
+      c.beginPath();E(c,1);c.strokeStyle='rgba(170,215,255,.4)';c.lineWidth=1.4;c.stroke();
+      c.beginPath();E(c,.86);c.strokeStyle='rgba(0,0,0,.6)';c.lineWidth=2;c.stroke();
+    }
+    function size(){
+      var r=stage.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+      W=Math.round(r.width*dpr);H=Math.round(r.height*dpr);if(!W)return;
+      cv.width=base.width=W;cv.height=base.height=H;paintBase();draw(performance.now());
+    }
+    function draw(now){
+      if(!W)return;ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(base,0,0);ctx.setTransform(W/800,0,0,H/620,0,0);
+      var wa=still?-9:(now/1000*.5)%6.2832;
+      for(var i=0;i<dots.length;i++){var o=dots[i],dd=Math.atan2(Math.sin(o.a-wa),Math.cos(o.a-wa)),b=still?0:Math.exp(-dd*dd*16);
+        ctx.globalAlpha=Math.min(1,o.o+b*.65);ctx.fillStyle=o.c;ctx.fillRect(o.x,o.y-b*3.2,o.s,o.s+b*1.2)}
+      if(!still&&Math.random()<.45){var f=dots[Math.floor(Math.random()*dots.length)];flashes.push({x:f.x,y:f.y,l:7})}
+      for(i=flashes.length-1;i>=0;i--){var fl=flashes[i];ctx.globalAlpha=fl.l/7;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(fl.x,fl.y,1.4+fl.l*.45,0,6.2832);ctx.fill();if(--fl.l<=0)flashes.splice(i,1)}
+      ctx.globalAlpha=1;
+    }
+    var last=0;
+    function loop(now){if(!running)return;if(now-last>33){last=now;draw(now)}requestAnimationFrame(loop)}
+    function sync(){var go=seen&&!d.hidden&&!still;if(go&&!running){running=true;requestAnimationFrame(loop)}else if(!go)running=false}
+    addEventListener('resize',size);d.addEventListener('visibilitychange',sync);
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting;sync()}).observe(stage);
+    size();sync();
+  })();
 
   // cards: a soft light follows the pointer
   d.querySelectorAll('.card').forEach(function(c){
