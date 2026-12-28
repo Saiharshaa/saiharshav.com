@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>Sai Harsha Venugopal</title>
-<meta name="description" content="Sai Harsha Venugopal: Linux tools, low-latency code and automation, measured. Computer Science and Business at NTU; has captained Singapore at cricket.">
+<meta name="description" content="Sai Harsha Venugopal finds real problems and builds software that fixes them. Computer Science and Business at NTU, and a Singapore national cricketer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07100c">
 <link rel="canonical" href="https://saiharshav.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://saiharshav.com/">
 <meta property="og:title" content="Sai Harsha Venugopal">
-<meta property="og:description" content="Linux tools, low-latency code and automation, measured. Six projects, laid out on a cricket field.">
+<meta property="og:description" content="Six real problems, what I built to solve each one, and what happened. Laid out on a cricket field.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23c8202f'/%3E%3Cpath d='M9 4.5c5 7 5 16 0 23M23 4.5c-5 7-5 16 0 23' fill='none' stroke='%23fff' stroke-width='1.6' stroke-dasharray='2 2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -259,10 +259,25 @@ h2{font-size:clamp(34px,4.4vw,56px);margin-top:14px}
 .band::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgb(255 255 255/.03) 0 96px,transparent 96px 192px)}
 .band .seam{position:absolute;right:-90px;top:50%;width:440px;height:440px;margin-top:-220px;opacity:.16;animation:spin 60s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.band .wrap{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:28px clamp(28px,5vw,72px);align-items:end}
+.band .wrap{position:relative;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:28px clamp(28px,5vw,72px);align-items:start}
 .band .eyebrow{color:#9fe0bb}
-.band blockquote{margin:16px 0 0;font:600 clamp(28px,3.8vw,48px)/1.12 var(--head);letter-spacing:-.03em;text-wrap:balance}
-.band blockquote em{font-family:var(--serif);font-style:italic;font-weight:400;color:#9fe0bb;font-size:1.08em}
+.band .bh{margin:16px 0 0;font:600 clamp(30px,4vw,52px)/1.08 var(--head);letter-spacing:-.03em}
+.band .bh em{color:#9fe0bb}
+.band .cintro{margin-top:18px;max-width:31em}
+.cstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+.cstats div{display:flex;flex-direction:column-reverse;gap:6px;padding:15px 17px;border-radius:14px;border:1px solid rgb(255 255 255/.18);background:rgb(255 255 255/.06)}
+.cstats dt{font-size:13.5px;color:rgb(255 255 255/.78)}
+.cstats dd{margin:0;font:600 32px/1 var(--head);letter-spacing:-.03em}
+.band .csrc{font-size:12.5px;color:rgb(255 255 255/.62);margin-top:10px}
+.clinks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.clinks a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 16px;border-radius:12px;border:1px solid rgb(255 255 255/.18);text-decoration:none;font-weight:600;font-size:15px;transition:background .15s,border-color .15s}
+.clinks a:hover{background:rgb(255 255 255/.09);border-color:#9fe0bb}
+.clinks a::after{content:"\2197";color:#9fe0bb;flex:none}
+.clinks small{display:block;font-weight:400;font-size:13px;line-height:1.4;color:rgb(255 255 255/.72);margin-top:2px}
+.shots{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.shots[hidden]{display:none}
+.shots img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:1px solid rgb(255 255 255/.18)}
+.shots figure{margin:0}.shots figcaption{font-size:13px;color:rgb(255 255 255/.72);margin-top:6px}
 .band p{color:rgb(255 255 255/.82);font-size:17px}
 .band .tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .band .tagrow span{font:500 12px var(--mono);letter-spacing:.04em;border:1px solid rgb(255 255 255/.25);border-radius:999px;padding:5px 12px}
@@ -345,6 +360,7 @@ footer a:hover{color:var(--ink)}
   .mt .c{flex-direction:column;align-items:stretch;gap:4px}.mt .c b{text-align:left}
   .mt .c .t{flex:none}
   .fix dl{grid-template-columns:minmax(0,1fr)}
+  .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cols{height:160px;gap:6px}
   .tl li{flex-direction:column;align-items:flex-start;gap:4px;padding:16px 18px}
   .toss{gap:14px}.coin{width:84px;height:84px}
@@ -386,10 +402,10 @@ footer a:hover{color:var(--ink)}
    <div class="hero-copy" id="copy">
     <div class="pill"><i></i>Computer Science &amp; Business · NTU Singapore</div>
     <h1><span>Sai Harsha</span><span>Venugopal</span></h1>
-    <p class="typed" aria-label="I build Linux tools, low-latency code and automation, and I measure whether they work.">I build <b id="word">Linux tools</b><i class="caret" aria-hidden="true"></i><span>and I measure whether they work.</span></p>
-    <p class="lead">Six projects, each one a question answered with a number. Away from the keyboard, I have captained Singapore at cricket.</p>
+    <p class="typed" aria-label="I work on problems like slow systems, broken servers and unreadable data, and I check that the fix actually worked.">I work on <b id="word">systems that are too slow</b><i class="caret" aria-hidden="true"></i><span>and I check that the fix actually worked.</span></p>
+    <p class="lead">I start with a problem someone really has, build the simplest thing that solves it, then test it honestly. I also keep wicket for Singapore and captained the side at the 2025 SEA Games.</p>
     <div class="row">
-      <a class="btn primary" href="#projects">See the projects <span class="arr" aria-hidden="true">↓</span></a>
+      <a class="btn primary" href="#projects">See the problems I've solved <span class="arr" aria-hidden="true">↓</span></a>
       <a class="btn" href="https://github.com/Saiharshaa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
       <a class="btn" href="https://www.linkedin.com/in/saiharshav/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
     </div>
@@ -397,46 +413,46 @@ footer a:hover{color:var(--ink)}
    <div class="stagecol">
     <div class="stagebox" id="stagebox"><canvas id="gl" role="img" aria-label="A floodlit cricket stadium at night in 3D, with six projects placed as fielders"></canvas><div class="scrim"></div></div>
     <div class="board" id="board">
-      <div class="who"><span id="b-pos">Point</span><strong id="b-name">latency-lab</strong></div>
-      <div class="num" id="b-num">125 ns</div>
-      <p><span id="b-cap">to pass a message between two threads</span><a id="b-go" href="#latency-lab">Open →</a></p>
+      <div class="who"><span id="b-pos">Point</span><strong id="b-name">Trading speed</strong></div>
+      <div class="num" id="b-num">~90×</div>
+      <p><span id="b-cap">faster when the receiving program never sleeps</span><a id="b-go" href="#latency-lab">Open →</a></p>
     </div>
    </div>
   </div>
   <div class="wrap projwrap" id="projects">
   <div class="sec-head rise">
-    <div><div class="eyebrow">Projects</div><h2>What I built, and what it <em>showed</em></h2></div>
-    <p>Each project starts from a question. The charts are the real results, and the code is public so you can check them.</p>
+    <div><div class="eyebrow">Projects</div><h2>Six problems, and what I did about <em>each</em></h2></div>
+    <p>Each one starts with a problem, not a technology. The charts are the real results, and the code is public if you want to check.</p>
   </div>
   <div class="bento panels" id="panels">
 
     <article class="card s7 rise" id="latency-lab">
       <div class="meta"><span>Point</span><span>01</span></div>
-      <h3>latency-lab</h3>
-      <p class="q">How fast can one program hand a message to another on Linux?</p>
-      <p class="sum">I timed seven methods in C++. Constantly checking for the message took <b>125 nanoseconds</b>; going to sleep and being woken took about <b>11 microseconds</b>. Once a thread is asleep, the method hardly matters. The wake-up does.</p>
+      <h3>When every microsecond counts</h3>
+      <p class="q">In trading, the program that reacts late loses. So where does the time actually go?</p>
+      <p class="sum">I timed seven ways for one program to pass a message to another. The fastest took 125 billionths of a second; the usual way took <b>about 90 times longer</b>. The delay was never in sending the message. It was in <b>waking up the program waiting for it</b>.</p>
       <div class="viz">
-        <div class="cap"><span>Time per message</span><span>log scale</span></div>
-        <div class="hb" role="img" aria-label="Bar chart: spinning on shared memory 125 nanoseconds, spinning through the kernel about 1 microsecond, sleeping in the kernel about 11 microseconds">
-          <div class="r hi"><span>Spin on shared memory</span><span class="t"><i style="--v:27"></i></span><b>125 ns</b></div>
-          <div class="r"><span>Spin through the kernel</span><span class="t"><i style="--v:50"></i></span><b>~1 µs</b></div>
-          <div class="r"><span>Sleep, then get woken</span><span class="t"><i style="--v:77"></i></span><b>~11 µs</b></div>
+        <div class="cap"><span>Time to deliver one message</span><span>shorter is better · log scale</span></div>
+        <div class="hb" role="img" aria-label="Bar chart: receiver always watching 125 nanoseconds, watching through the operating system about 1 microsecond, asleep until woken about 11 microseconds">
+          <div class="r hi"><span>Receiver always watching</span><span class="t"><i style="--v:27"></i></span><b>125 ns</b></div>
+          <div class="r"><span>Watching, via the system</span><span class="t"><i style="--v:50"></i></span><b>~1 µs</b></div>
+          <div class="r"><span>Asleep until woken</span><span class="t"><i style="--v:77"></i></span><b>~11 µs</b></div>
         </div>
       </div>
       <div class="foot">
         <ul class="tags"><li>C++</li><li>Linux</li><li>Lock-free queues</li><li>Python</li></ul>
-        <div class="links"><a href="https://github.com/Saiharshaa/latency-lab" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://github.com/Saiharshaa/latency-lab" target="_blank" rel="noopener">Code: latency-lab</a></div>
       </div>
     </article>
 
     <article class="card s5 rise d1" id="sre-bench">
       <div class="meta"><span>Third man</span><span>02</span></div>
-      <h3>sre-bench</h3>
-      <p class="q">Can AI agents fix broken Linux servers?</p>
-      <p class="sum">I built 20 faults, ran <b>180 attempts</b> and graded each fix on cause, safety and whether it lasted. Nine of the first eleven "failures" were mistakes in my own grading, so I fixed the grader.</p>
+      <h3>Servers break at 3 am</h3>
+      <p class="q">Someone gets woken up to fix them. Could an AI safely do the first repair?</p>
+      <p class="sum">I broke test servers in 20 different ways and let AI models try to fix them, <b>180 attempts</b> in all. Each fix was checked three ways: right cause, safe, and still working later. The cheapest model fixed 97% for a third of a cent each.</p>
       <div class="viz">
         <div class="mt" role="img" aria-label="Three Claude models compared: Haiku fixed 97 percent at 0.3 cents per incident, Sonnet 100 percent at 2.5 cents, Opus 100 percent at 7.8 cents">
-          <div class="h"><span>Model</span><span>Fixed</span><span>Cost / incident</span></div>
+          <div class="h"><span>AI model</span><span>Fixed</span><span>Cost per repair</span></div>
           <div class="r hb"><span>Haiku</span><span class="c hi"><span class="t"><i style="--v:97"></i></span><b>97%</b></span><span class="c cost"><span class="t"><i style="--v:4"></i></span><b>$0.003</b></span></div>
           <div class="r hb"><span>Sonnet</span><span class="c hi"><span class="t"><i style="--v:100"></i></span><b>100%</b></span><span class="c cost"><span class="t"><i style="--v:32"></i></span><b>$0.025</b></span></div>
           <div class="r hb"><span>Opus</span><span class="c hi"><span class="t"><i style="--v:100"></i></span><b>100%</b></span><span class="c cost"><span class="t"><i style="--v:100"></i></span><b>$0.078</b></span></div>
@@ -444,17 +460,17 @@ footer a:hover{color:var(--ink)}
       </div>
       <div class="foot">
         <ul class="tags"><li>Python</li><li>systemd</li><li>Docker</li><li>AI agents</li></ul>
-        <div class="links"><a href="https://github.com/Saiharshaa/sre-bench" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://github.com/Saiharshaa/sre-bench" target="_blank" rel="noopener">Code: sre-bench</a></div>
       </div>
     </article>
 
     <article class="card s5 rise" id="signalsd">
       <div class="meta"><span>Fine leg</span><span>03</span></div>
-      <h3>signalsd</h3>
-      <p class="q">Can a model tell which company filings matter?</p>
-      <p class="sum">A Linux service that reads filings from S&amp;P 500 companies, scores how much each one matters and sends an alert within minutes. By the time a filing is public, though, there is little left to trade on.</p>
+      <h3>Too many filings to read</h3>
+      <p class="q">Big companies publish thousands of official notices. Which ones actually matter?</p>
+      <p class="sum">I built a service that reads each new filing from S&amp;P 500 companies, scores it from 1 to 5 and sends an alert within minutes. The higher the score, the more the share price moved. <b>The honest catch:</b> once a filing is public there is little left to trade on, so it is an alert, not a money machine.</p>
       <div class="viz">
-        <div class="cap"><span>Average share move</span><span>25,135 filings</span></div>
+        <div class="cap"><span>Average share price move</span><span>25,135 filings</span></div>
         <div class="cols" role="img" aria-label="Column chart: average share move rises with the model's score, from 1.78 percent at score 1 to 7.93 percent at score 5">
           <div><b>1.8%</b><i style="--v:22"></i><span>1</span></div>
           <div><b>2.3%</b><i style="--v:29"></i><span>2</span></div>
@@ -462,44 +478,44 @@ footer a:hover{color:var(--ink)}
           <div><b>5.3%</b><i style="--v:66"></i><span>4</span></div>
           <div><b>7.9%</b><i style="--v:100"></i><span>5</span></div>
         </div>
-        <p class="axis">Importance score the model gave the filing</p>
+        <p class="axis">Importance score given to the filing, 1 to 5</p>
       </div>
-      <div class="chips"><span><b>60%</b>direction calls right on the top filings</span></div>
+      <div class="chips"><span><b>60%</b>of up-or-down calls right on the top filings</span></div>
       <div class="foot">
         <ul class="tags"><li>Python</li><li>Linux service</li><li>SEC filings</li><li>Event study</li></ul>
-        <div class="links"><a href="https://github.com/Saiharshaa/signalsd" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://github.com/Saiharshaa/signalsd" target="_blank" rel="noopener">Code: signalsd</a></div>
       </div>
     </article>
 
     <article class="card s7 rise d1" id="logsense">
       <div class="meta"><span>Square leg</span><span>04</span></div>
-      <h3>logsense</h3>
-      <p class="q">Can AI find failures in millions of lines of system logs?</p>
-      <p class="sum">I compared AI models with classic methods, training only on the past and testing on the future. <b>Combining the two beat a model trained on 10,000 labelled examples</b>, without using any labels at all.</p>
+      <h3>A needle in millions of lines</h3>
+      <p class="q">When software fails, the clue sits in millions of lines of machine notes nobody has time to read.</p>
+      <p class="sum">I tested AI against older statistical methods at spotting the failures. The winner was a pair: a cheap filter picks out the strangest 5% of lines and the AI reads only those. <b>That beat a system taught with 10,000 hand-marked examples</b>, with no marking work at all.</p>
       <div class="viz">
-        <div class="cap"><span>F1 score on HDFS logs</span><span>higher is better</span></div>
+        <div class="cap"><span>Accuracy score, out of 1</span><span>higher is better</span></div>
         <div class="hb" role="img" aria-label="Bar chart of F1 scores: Isolation Forest 0.50, Sonnet 0.73, Haiku 0.75, logistic regression with 10,000 labels 0.81, Haiku combined with Isolation Forest 0.83">
-          <div class="r hi"><span>AI + classic, no labels</span><span class="t"><i style="--v:83"></i></span><b>0.83</b></div>
-          <div class="r"><span>Trained on 10,000 labels</span><span class="t"><i style="--v:81"></i></span><b>0.81</b></div>
-          <div class="r"><span>Haiku alone</span><span class="t"><i style="--v:75"></i></span><b>0.75</b></div>
-          <div class="r"><span>Sonnet alone</span><span class="t"><i style="--v:73"></i></span><b>0.73</b></div>
-          <div class="r"><span>Classic method alone</span><span class="t"><i style="--v:50"></i></span><b>0.50</b></div>
+          <div class="r hi"><span>AI + filter, no examples</span><span class="t"><i style="--v:83"></i></span><b>0.83</b></div>
+          <div class="r"><span>Taught with 10,000 examples</span><span class="t"><i style="--v:81"></i></span><b>0.81</b></div>
+          <div class="r"><span>Small AI model alone</span><span class="t"><i style="--v:75"></i></span><b>0.75</b></div>
+          <div class="r"><span>Larger AI model alone</span><span class="t"><i style="--v:73"></i></span><b>0.73</b></div>
+          <div class="r"><span>Filter alone</span><span class="t"><i style="--v:50"></i></span><b>0.50</b></div>
         </div>
       </div>
-      <div class="chips"><span><b>$0.22</b>per million lines when the AI reads only the strangest 5%</span><span><b>129 / 129</b>failures with an error line caught</span></div>
+      <div class="chips"><span><b>$0.22</b>per million lines checked</span><span><b>129 of 129</b>failures that left an error line were caught</span></div>
       <div class="foot">
         <ul class="tags"><li>Python</li><li>Anomaly detection</li><li>LLMs</li></ul>
-        <div class="links"><a href="https://github.com/Saiharshaa/logsense" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a href="https://github.com/Saiharshaa/logsense" target="_blank" rel="noopener">Code: logsense</a></div>
       </div>
     </article>
 
     <article class="card s7 rise" id="fix">
       <div class="meta"><span>Mid-off</span><span>05</span></div>
-      <h3>FIX decoder</h3>
-      <p class="q">What does this trading message actually say?</p>
-      <p class="sum">Turns raw FIX trading messages into something readable and checks them for errors, so a trading operations team can find connection problems faster.</p>
+      <h3>Trading messages nobody can read</h3>
+      <p class="q">Banks and funds send each other orders in a code called FIX. When something breaks, a person has to read it by eye.</p>
+      <p class="sum">My tool turns each message into plain words and flags the broken ones, so an operations team finds the problem faster. A second script compares two sets of trade records and lists the ones that don't match.</p>
       <div class="viz">
-        <div class="cap"><span>Example order</span><span>hover a field</span></div>
+        <div class="cap"><span>One order, decoded</span><span>hover a part</span></div>
         <div class="fix" id="fixdemo">
           <code class="raw"><span data-i="0">35=D</span><s>|</s><span data-i="1">55=NVDA</span><s>|</s><span data-i="2">54=1</span><s>|</s><span data-i="3">38=100</span><s>|</s><span data-i="4">40=2</span><s>|</s><span data-i="5">44=142.50</span></code>
           <dl>
@@ -514,15 +530,15 @@ footer a:hover{color:var(--ink)}
       </div>
       <div class="foot">
         <ul class="tags"><li>Python</li><li>FIX protocol</li><li>Trading operations</li></ul>
-        <div class="links"><a href="https://github.com/Saiharshaa/FIX-Protocol-Decoder" target="_blank" rel="noopener">Code</a><a href="https://github.com/Saiharshaa/trade-reconciliation-engine" target="_blank" rel="noopener">Trade reconciliation script</a></div>
+        <div class="links"><a href="https://github.com/Saiharshaa/FIX-Protocol-Decoder" target="_blank" rel="noopener">Code: FIX decoder</a><a href="https://github.com/Saiharshaa/trade-reconciliation-engine" target="_blank" rel="noopener">Record-matching script</a></div>
       </div>
     </article>
 
     <article class="card s5 rise d1" id="cricket-app">
       <div class="meta"><span>Mid-on</span><span>06</span></div>
-      <h3>Toss predictor</h3>
-      <p class="q">You won the toss. Bat or field?</p>
-      <p class="sum">Uses past results from Singapore league cricket to suggest whether to bat or field first after winning the toss, ground by ground.</p>
+      <h3>Bat or field?</h3>
+      <p class="q">Every captain makes this call at the toss, usually on gut feel.</p>
+      <p class="sum">As a captain I have had to make it too. So I built an app that takes past results from Singapore league cricket and shows, ground by ground, which choice has won more often.</p>
       <div class="viz">
         <div class="toss">
           <button class="coin" id="coin" type="button" aria-label="Toss the coin"><span><i>BAT</i><i>FIELD</i></span></button>
@@ -538,14 +554,14 @@ footer a:hover{color:var(--ink)}
 
   </div>
   </div>
-  <div class="overnav" id="overnav"><button type="button" data-i="0" data-name="latency-lab" aria-label="Go to latency-lab"></button><button type="button" data-i="1" data-name="sre-bench" aria-label="Go to sre-bench"></button><button type="button" data-i="2" data-name="signalsd" aria-label="Go to signalsd"></button><button type="button" data-i="3" data-name="logsense" aria-label="Go to logsense"></button><button type="button" data-i="4" data-name="FIX decoder" aria-label="Go to FIX decoder"></button><button type="button" data-i="5" data-name="Toss predictor" aria-label="Go to Toss predictor"></button></div>
+  <div class="overnav" id="overnav"><button type="button" data-i="0" data-name="Trading speed" aria-label="Go to Trading speed"></button><button type="button" data-i="1" data-name="Server repair" aria-label="Go to Server repair"></button><button type="button" data-i="2" data-name="Company filings" aria-label="Go to Company filings"></button><button type="button" data-i="3" data-name="Hidden failures" aria-label="Go to Hidden failures"></button><button type="button" data-i="4" data-name="Trading messages" aria-label="Go to Trading messages"></button><button type="button" data-i="5" data-name="The toss" aria-label="Go to The toss"></button></div>
   <div class="wrap outro" id="outro">
    <div class="oh"><div class="eyebrow">End of the over</div><h2>Six balls, six <em>results</em></h2></div>
   <div class="stats">
-    <div><b><span data-n="125">125</span><small>ns</small></b><span>to pass a message between two threads, in C++</span></div>
-    <div><b><span data-n="180">180</span></b><span>AI repair attempts on broken servers, each one graded</span></div>
-    <div><b><span data-n="25135">25,135</span></b><span>company filings read and scored by a Linux service</span></div>
-    <div><b><span data-n="0.83" data-d="2">0.83</span><small>F1</small></b><span>at finding failures in system logs, with no labels</span></div>
+    <div><b>~<span data-n="90">90</span><small>×</small></b><span>faster message delivery when the receiving program stays awake</span></div>
+    <div><b><span data-n="97">97</span><small>%</small></b><span>of broken test servers fixed by the cheapest AI model</span></div>
+    <div><b><span data-n="25135">25,135</span></b><span>company filings read and scored within minutes</span></div>
+    <div><b>$<span data-n="0.22" data-d="2">0.22</span></b><span>to search a million log lines for hidden failures</span></div>
   </div>
   </div>
   <div class="hint" id="hint"><i></i>Scroll to play the over</div>
@@ -565,12 +581,12 @@ footer a:hover{color:var(--ink)}
 <section class="how" id="how"><div class="wrap">
   <div class="sec-head rise">
     <div><div class="eyebrow">Approach</div><h2>How I <em>work</em></h2></div>
-    <p>Three habits that show up in every project above.</p>
+    <p>Three habits behind every project above.</p>
   </div>
   <div class="rules">
-    <div class="rule rise"><div class="n">01</div><h3>Measure before believing</h3><p>Every latency-lab result is saved with the resolution of the clock that took it, so nobody reads more precision into a number than the timer can give.</p><small>latency-lab</small></div>
-    <div class="rule rise d1"><div class="n">02</div><h3>Check the grader, not just the grade</h3><p>Nine of the first eleven failures in sre-bench were my own grading mistakes. I fixed the grader before judging the agents.</p><small>sre-bench</small></div>
-    <div class="rule rise d2"><div class="n">03</div><h3>Report the result that hurts</h3><p>signalsd scores filings well, and there is still little left to trade on once they are public. That finding stays in the write-up.</p><small>signalsd</small></div>
+    <div class="rule rise"><div class="n">01</div><h3>Start with the problem</h3><p>Each project began with a question someone really has: why is this slow, can this be automated safely, is this worth reading. The tool comes second.</p><small>Every project</small></div>
+    <div class="rule rise d1"><div class="n">02</div><h3>Check my own work first</h3><p>In the server-repair test, nine of the first eleven failures were mistakes in my marking, not the AI's. I fixed the marking before judging anything.</p><small>Server repair</small></div>
+    <div class="rule rise d2"><div class="n">03</div><h3>Say what didn't work</h3><p>The filings service scores well and still isn't a way to make money. That stays in the write-up, right next to the good numbers.</p><small>Company filings</small></div>
   </div>
 </div></section>
 
@@ -594,19 +610,32 @@ footer a:hover{color:var(--ink)}
   <svg class="seam" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="none" stroke="#fff" stroke-width="3"/><path d="M62 12c30 52 30 124 0 176M138 12c-30 52-30 124 0 176" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 7"/></svg>
   <div class="wrap">
     <div class="rise">
-      <div class="eyebrow">Away from the keyboard</div>
-      <blockquote>Reading a field and reading a system log have <em>more in common</em> than you'd think.</blockquote>
+      <div class="eyebrow">Cricket</div>
+      <h2 class="bh">Wicketkeeper and batter for <em>Singapore</em></h2>
+      <p class="cintro">I came up through Singapore's age-group teams, made my senior international debut in April 2025 and captained the men's team at the 2025 SEA Games in Thailand, where we won bronze in both the T20 and T10 events.</p>
+      <div class="tagrow"><span>Singapore national team</span><span>Captain, 2025 SEA Games</span><span>Two SEA Games bronze medals</span></div>
     </div>
     <div class="rise d1">
-      <p>I play cricket for Singapore and captained the men's team at the 2025 SEA Games.</p>
-      <div class="tagrow"><span>Singapore national team</span><span>Captain, 2025 SEA Games</span></div>
+      <dl class="cstats">
+        <div><dt>T20 internationals</dt><dd>13</dd></div>
+        <div><dt>Runs</dt><dd>249</dd></div>
+        <div><dt>Top score, not out</dt><dd>46</dd></div>
+        <div><dt>Catches</dt><dd>12</dd></div>
+      </dl>
+      <p class="csrc">T20 international record from ESPNcricinfo, December 2026.</p>
+      <ul class="clinks">
+        <li><a href="https://www.espncricinfo.com/cricketers/sai-venugopal-1179847" target="_blank" rel="noopener"><span>My ESPNcricinfo profile<small>Full record, match by match</small></span></a></li>
+        <li><a href="https://www.straitstimes.com/sport/singapore-cricketers-target-two-golds-at-sea-games-after-bad-publicity-in-the-sport" target="_blank" rel="noopener"><span>The Straits Times<small>Singapore cricketers target two golds at SEA Games</small></span></a></li>
+        <li><a href="https://www.insiderecent.com/singapore-u-16-cricket-team-effort-gives-singapore-victory-119.html" target="_blank" rel="noopener"><span>Inside Recent<small>Team effort behind Singapore U-16s' victory</small></span></a></li>
+      </ul>
     </div>
+    <ul class="shots" id="shots" hidden></ul>
   </div>
 </section>
 
 <section class="cta"><div class="wrap rise">
   <div class="eyebrow">Contact</div>
-  <h2>Let's talk systems, markets or <em>cricket</em></h2>
+  <h2>Got a problem worth solving? Or just want to talk <em>cricket</em>?</h2>
   <p>The quickest way to reach me is LinkedIn. The code for everything on this page is on GitHub.</p>
   <div class="row">
     <a class="btn primary" href="https://www.linkedin.com/in/saiharshav/" target="_blank" rel="noopener">Say hello on LinkedIn</a>
@@ -617,7 +646,7 @@ footer a:hover{color:var(--ink)}
 
 <footer><div class="wrap">
   <span>© <span id="yr">2026</span> Sai Harsha Venugopal</span>
-  <span><a href="https://github.com/Saiharshaa" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/saiharshav/" target="_blank" rel="noopener">LinkedIn</a><a href="#top">Back to top</a></span>
+  <span><a href="https://github.com/Saiharshaa" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/saiharshav/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.espncricinfo.com/cricketers/sai-venugopal-1179847" target="_blank" rel="noopener">Cricinfo</a><a href="#top">Back to top</a></span>
 </div></footer>
 
 <script>
@@ -639,7 +668,7 @@ footer a:hover{color:var(--ink)}
   addEventListener('scroll',onScroll,{passive:true});onScroll();
 
   // the typed word in the headline
-  var words=['Linux tools','low-latency C++','benchmarks for AI agents','trading-ops tooling','automation'],word=$('word');
+  var words=['systems that are too slow','servers that break at night','too many filings to read','failures hidden in logs','unreadable trading messages','the call at the toss'],word=$('word');
   if(!still){var wi=0,ci=words[0].length,del=true;(function tick(){
     var w=words[wi];
     if(del){ci--;if(ci<=0){del=false;wi=(wi+1)%words.length;w=words[wi];ci=0}}else{ci++;}
@@ -651,12 +680,12 @@ footer a:hover{color:var(--ink)}
 
   // ---- the stadium: a small 3D renderer drawn on one canvas ----------------
   var PF=[
-    {id:'latency-lab',name:'latency-lab',pos:'Point',num:'125 ns',cap:'to pass a message between two threads',x:-52,z:-8},
-    {id:'sre-bench',name:'sre-bench',pos:'Third man',num:'20 faults',cap:'ways to break a server, to test AI agents',x:-34,z:-47},
-    {id:'signalsd',name:'signalsd',pos:'Fine leg',num:'25,135',cap:'company filings read and scored',x:34,z:-47},
-    {id:'logsense',name:'logsense',pos:'Square leg',num:'0.83 F1',cap:'at finding log failures, with no labelled examples',x:52,z:-8},
-    {id:'fix',name:'FIX decoder',pos:'Mid-off',num:'FIX 4.4',cap:'the language of electronic trading, made readable',x:-23,z:40},
-    {id:'cricket-app',name:'Toss predictor',pos:'Mid-on',num:'Bat or field?',cap:'the call every captain has to make',x:23,z:40}
+    {id:'latency-lab',name:'Trading speed',pos:'Point',num:'~90×',cap:'faster when the receiving program never sleeps',x:-52,z:-8},
+    {id:'sre-bench',name:'Server repair',pos:'Third man',num:'97%',cap:'of broken servers fixed by the cheapest AI model',x:-34,z:-47},
+    {id:'signalsd',name:'Company filings',pos:'Fine leg',num:'25,135',cap:'filings read and scored for how much they matter',x:34,z:-47},
+    {id:'logsense',name:'Hidden failures',pos:'Square leg',num:'$0.22',cap:'to search a million log lines for failures',x:52,z:-8},
+    {id:'fix',name:'Trading messages',pos:'Mid-off',num:'Plain words',cap:'trading messages made readable for the people fixing them',x:-23,z:40},
+    {id:'cricket-app',name:'The toss',pos:'Mid-on',num:'Bat or field?',cap:'the call every captain has to make',x:23,z:40}
   ];
   var cv=$('gl'),ctx=cv.getContext('2d'),sceneEl=$('scene'),box=$('stagebox'),copyEl=$('copy'),boardEl=$('board'),hintEl=$('hint'),outroEl=$('outro'),navEl=$('overnav');
   var panels=PF.map(function(p){return $(p.id)}),navBtns=[].slice.call(navEl.children);
