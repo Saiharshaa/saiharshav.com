@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://saiharshav.com/">
 <meta property="og:title" content="Sai Harsha Venugopal">
-<meta property="og:description" content="Six real problems, what I built to solve each one, and what happened. Laid out on a cricket field.">
+<meta property="og:description" content="Seven real problems, what I built to solve each one, and what happened. Laid out on a cricket field.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23c8202f'/%3E%3Cpath d='M9 4.5c5 7 5 16 0 23M23 4.5c-5 7-5 16 0 23' fill='none' stroke='%23fff' stroke-width='1.6' stroke-dasharray='2 2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -146,7 +146,7 @@ h2{font-size:clamp(34px,4.4vw,56px);margin-top:14px}
 
 /* bento */
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
-.s7{grid-column:span 7}.s5{grid-column:span 5}
+.s7{grid-column:span 7}.s5{grid-column:span 5}.s12{grid-column:span 12}
 .card{--mx:50%;--my:0%;position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,2.4vw,30px);box-shadow:var(--shadow);overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
 .card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx) var(--my),var(--glow),transparent 62%);opacity:0;transition:opacity .3s;pointer-events:none}
 .card:hover::before,.card.on::before{opacity:1}
@@ -347,7 +347,7 @@ footer a:hover{color:var(--ink)}
 
 @media(max-width:980px){
   .herogrid,.work .wrap,.band .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}
-  .s7,.s5{grid-column:span 12}
+  .s7,.s5,.s12{grid-column:span 12}
   .rules{grid-template-columns:minmax(0,1fr)}
   .work .intro{position:static}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -418,7 +418,7 @@ footer a:hover{color:var(--ink)}
     </div>
    </div>
    <div class="stagecol">
-    <div class="stagebox" id="stagebox"><canvas id="gl" role="img" aria-label="A floodlit cricket stadium at night in 3D, with six projects placed as fielders"></canvas><div class="scrim"></div></div>
+    <div class="stagebox" id="stagebox"><canvas id="gl" role="img" aria-label="A floodlit cricket stadium at night in 3D, with seven projects placed as fielders"></canvas><div class="scrim"></div></div>
     <div class="board" id="board">
       <div class="who"><span id="b-pos">Point</span><strong id="b-name">Trading speed</strong></div>
       <div class="num" id="b-num">~90×</div>
@@ -428,7 +428,7 @@ footer a:hover{color:var(--ink)}
   </div>
   <div class="wrap projwrap" id="projects">
   <div class="sec-head rise">
-    <div><div class="eyebrow">Projects</div><h2>Six problems, and what I did about <em>each</em></h2></div>
+    <div><div class="eyebrow">Projects</div><h2>Seven problems, and what I did about <em>each</em></h2></div>
     <p>Each one starts with a problem, not a technology. The charts are the real results, and the code is public if you want to check.</p>
   </div>
   <div class="bento panels" id="panels">
@@ -559,11 +559,31 @@ footer a:hover{color:var(--ink)}
       </div>
     </article>
 
+    <article class="card s12 rise" id="vecdb">
+      <div class="meta"><span>Cover</span><span>07</span></div>
+      <h3>Finding code you can't name</h3>
+      <p class="q">A new engineer knows what the app does, but not what anything in the code is called. Searching for the wrong word finds nothing.</p>
+      <p class="sum">I built a search engine from scratch that matches meaning instead of exact words, and pointed it at a real app's code. I asked 57 questions the way a newcomer would. Ordinary word search had the right file in its first ten results 74% of the time. <b>Adding my engine, with a model I trained on open-source code, raised that to 93%.</b> The honest catch: when the question already uses the code's own words, ordinary word search still wins.</p>
+      <div class="viz">
+        <div class="cap"><span>Right file in the first ten results</span><span>57 plain-English questions</span></div>
+        <div class="hb" role="img" aria-label="Bar chart: word search plus meaning search with the trained model 93 percent, word search plus meaning search 86 percent, word search alone 74 percent">
+          <div class="r hi"><span>Words + meaning, trained model</span><span class="t"><i style="--v:93"></i></span><b>93%</b></div>
+          <div class="r"><span>Words + meaning</span><span class="t"><i style="--v:86"></i></span><b>86%</b></div>
+          <div class="r"><span>Word search alone</span><span class="t"><i style="--v:74"></i></span><b>74%</b></div>
+        </div>
+      </div>
+      <div class="chips"><span><b>1 million</b>items searched in about a tenth of a millisecond</span><span><b>Works from my phone</b>one message, and the files come back</span></div>
+      <div class="foot">
+        <ul class="tags"><li>C++</li><li>Python</li><li>Vector search</li><li>Model training</li></ul>
+        <div class="links"><a href="https://github.com/Saiharshaa/vecdb" target="_blank" rel="noopener">Code: vecdb</a></div>
+      </div>
+    </article>
+
   </div>
   </div>
-  <div class="overnav" id="overnav"><button type="button" data-i="0" data-name="Trading speed" aria-label="Go to Trading speed"></button><button type="button" data-i="1" data-name="Server repair" aria-label="Go to Server repair"></button><button type="button" data-i="2" data-name="Company filings" aria-label="Go to Company filings"></button><button type="button" data-i="3" data-name="Hidden failures" aria-label="Go to Hidden failures"></button><button type="button" data-i="4" data-name="Trading messages" aria-label="Go to Trading messages"></button><button type="button" data-i="5" data-name="The toss" aria-label="Go to The toss"></button></div>
+  <div class="overnav" id="overnav"><button type="button" data-i="0" data-name="Trading speed" aria-label="Go to Trading speed"></button><button type="button" data-i="1" data-name="Server repair" aria-label="Go to Server repair"></button><button type="button" data-i="2" data-name="Company filings" aria-label="Go to Company filings"></button><button type="button" data-i="3" data-name="Hidden failures" aria-label="Go to Hidden failures"></button><button type="button" data-i="4" data-name="Trading messages" aria-label="Go to Trading messages"></button><button type="button" data-i="5" data-name="The toss" aria-label="Go to The toss"></button><button type="button" data-i="6" data-name="Code search" aria-label="Go to Code search"></button></div>
   <div class="wrap outro" id="outro">
-   <div class="oh"><div class="eyebrow">End of the over</div><h2>Six balls, six <em>results</em></h2></div>
+   <div class="oh"><div class="eyebrow">End of the innings</div><h2>Seven problems, seven <em>results</em></h2></div>
   <div class="stats">
     <div><b>~<span data-n="90">90</span><small>×</small></b><span>faster message delivery when the receiving program stays awake</span></div>
     <div><b><span data-n="97">97</span><small>%</small></b><span>of broken test servers fixed by the cheapest AI model</span></div>
@@ -571,7 +591,7 @@ footer a:hover{color:var(--ink)}
     <div><b>$<span data-n="0.22" data-d="2">0.22</span></b><span>to search a million log lines for hidden failures</span></div>
   </div>
   </div>
-  <div class="hint" id="hint"><i></i>Scroll to play the over</div>
+  <div class="hint" id="hint"><i></i>Scroll to play the innings</div>
   <div class="veil"></div>
  </div>
 </div>
@@ -705,9 +725,10 @@ footer a:hover{color:var(--ink)}
     {id:'signalsd',name:'Company filings',pos:'Fine leg',num:'25,135',cap:'filings read and scored for how much they matter',x:34,z:-47},
     {id:'logsense',name:'Hidden failures',pos:'Square leg',num:'$0.22',cap:'to search a million log lines for failures',x:52,z:-8},
     {id:'fix',name:'Trading messages',pos:'Mid-off',num:'Plain words',cap:'trading messages made readable for the people fixing them',x:-23,z:40},
-    {id:'cricket-app',name:'The toss',pos:'Mid-on',num:'Bat or field?',cap:'the call every captain has to make',x:23,z:40}
+    {id:'cricket-app',name:'The toss',pos:'Mid-on',num:'Bat or field?',cap:'the call every captain has to make',x:23,z:40},
+    {id:'vecdb',name:'Code search',pos:'Cover',num:'93%',cap:'of plain-English questions led to the right file',x:-47,z:17}
   ];
-  var cv=$('gl'),ctx=cv.getContext('2d'),sceneEl=$('scene'),box=$('stagebox'),copyEl=$('copy'),boardEl=$('board'),hintEl=$('hint'),outroEl=$('outro'),navEl=$('overnav');
+  var NP=PF.length,cv=$('gl'),ctx=cv.getContext('2d'),sceneEl=$('scene'),box=$('stagebox'),copyEl=$('copy'),boardEl=$('board'),hintEl=$('hint'),outroEl=$('outro'),navEl=$('overnav');
   var panels=PF.map(function(p){return $(p.id)}),navBtns=[].slice.call(navEl.children);
   var W=0,H=0,DPR=1,foc=1,qual=1,slow=0,fcount=0,cine=false,idx=-1,auto=-1,TAU=6.283185307,born=performance.now(),last=born,mx=0,my=0,hov=-1,running=false,seen=true;
   var FX=78,FZ=66,S_IN=1.1,S_OUT=1.62,H_IN=3,H_OUT=34,SEG=72,U0=.55,SEGU=.9,OUT=.9;
@@ -846,7 +867,7 @@ footer a:hover{color:var(--ink)}
     sp.sort(function(p,q){return q.d-p.d});
     sp.forEach(function(o){
       if(o.m){man(o.x,o.y,o.k*4.4,o.m[2],o.m[3],o.m[4]);return}
-      var F=PF[o.f],on=o.f===(idx>=0&&idx<6?idx:auto)||o.f===hov,colr=on?'95,213,146':'255,90,106';
+      var F=PF[o.f],on=o.f===(idx>=0&&idx<NP?idx:auto)||o.f===hov,colr=on?'95,213,146':'255,90,106';
       ctx.lineWidth=Math.max(1.2,o.k*.3);ctx.strokeStyle='rgba('+colr+',.95)';ctx.fillStyle='rgba('+colr+',.22)';
       ctx.beginPath();ctx.ellipse(o.x,o.y,o.k*5.4,o.k*5.4*Math.sin(cam.ph),0,0,TAU);ctx.fill();ctx.stroke();
       if(on){var ph=(t*1.1+o.f*.2)%1;ctx.globalAlpha=1-ph;ctx.beginPath();ctx.ellipse(o.x,o.y,o.k*(5.4+ph*11),o.k*(5.4+ph*11)*Math.sin(cam.ph),0,0,TAU);ctx.stroke();ctx.globalAlpha=1}
@@ -886,11 +907,11 @@ footer a:hover{color:var(--ink)}
     // name plates
     ctx.textAlign='center';ctx.textBaseline='middle';
     PF.forEach(function(F,n){
-      var on=n===(idx>=0&&idx<6?idx:auto)||n===hov;pr(F.x,on?37:28,F.z,A);if(!A.v||cine&&idx>=0&&idx<6&&!on&&A.y<118||!cine&&W<560&&!on){F.lx=-999;return}
+      var on=n===(idx>=0&&idx<NP?idx:auto)||n===hov;pr(F.x,on?37:28,F.z,A);if(!A.v||cine&&idx>=0&&idx<NP&&!on&&A.y<118||!cine&&W<560&&!on){F.lx=-999;return}
       var fs=clamp(A.k*3.5,11,on?21:17),two=fs>=12.5;ctx.font='600 '+fs+'px Inter, system-ui, sans-serif';
       var w=ctx.measureText(F.name).width+fs*1.5,h=two?fs*2.45:fs*1.8,x=A.x-w/2,y=A.y-h;
       F.lx=A.x;F.ly=A.y-h/2;F.lw=w;F.lh=h;
-      ctx.globalAlpha=idx>=0&&idx<6&&!on?.55:1;
+      ctx.globalAlpha=idx>=0&&idx<NP&&!on?.55:1;
       ctx.fillStyle=on?'rgba(6,34,20,.92)':'rgba(4,14,10,.8)';ctx.strokeStyle=on?'#5fd592':'rgba(255,255,255,.28)';ctx.lineWidth=on?1.6:1;
       ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,fs*.55);else ctx.rect(x,y,w,h);ctx.fill();ctx.stroke();
       ctx.fillStyle='#fff';ctx.fillText(F.name,A.x,y+(two?fs*.86:h/2+1));
@@ -903,7 +924,7 @@ footer a:hover{color:var(--ink)}
   function aim(now){
     var t=now/1000,asp=W/H;
     if(!cine||idx<0){tgt.r=cine?foc*128/(W*.3)*1.1:foc*128/(W*.485);tgt.th=.42+t*.04+mx*.18;tgt.ph=(cine?.46:.66)-my*.06;tgt.x=0;tgt.y=0;tgt.z=-3;tgt.cx=cine?.67:.5;tgt.cy=cine?.55:.57}
-    else if(idx<6){var F=PF[idx];tgt.x=F.x*.9;tgt.y=5;tgt.z=F.z*.9;tgt.r=205*Math.max(1,1.85/asp);tgt.ph=.62-my*.05;tgt.th=Math.atan2(F.x,F.z)+(idx%2?-.5:.5)+Math.sin(t*.3)*.06+mx*.1;tgt.cx=.71;tgt.cy=.6}
+    else if(idx<NP){var F=PF[idx];tgt.x=F.x*.9;tgt.y=5;tgt.z=F.z*.9;tgt.r=205*Math.max(1,1.85/asp);tgt.ph=.62-my*.05;tgt.th=Math.atan2(F.x,F.z)+(idx%2?-.5:.5)+Math.sin(t*.3)*.06+mx*.1;tgt.cx=.71;tgt.cy=.6}
     else{tgt.x=0;tgt.y=0;tgt.z=0;tgt.r=foc*128/(H*.34);tgt.ph=1.2;tgt.th=t*.05;tgt.cx=.5;tgt.cy=.5}
   }
   function frame(now){
@@ -917,7 +938,7 @@ footer a:hover{color:var(--ink)}
   function once(){var now=performance.now();aim(now);for(var k in tgt)cam[k]=tgt[k];setCam();draw(now,0)}
   function sync(){var go=seen&&!d.hidden&&!still;if(go&&!running){running=true;last=performance.now();requestAnimationFrame(frame)}else if(!go)running=false}
 
-  // scoreboard, panels and the six-ball navigator
+  // scoreboard, panels and the navigator (one dot per project)
   function show(i){
     var F=PF[i];auto=i;
     $('b-pos').textContent=F.pos;$('b-name').textContent=F.name;$('b-num').textContent=F.num;$('b-cap').textContent=F.cap;$('b-go').href='#'+F.id;
@@ -927,16 +948,16 @@ footer a:hover{color:var(--ink)}
     idx=n;
     panels.forEach(function(p,i){var on=i===n;if(on&&!p.classList.contains('act')){p.querySelectorAll('.viz').forEach(function(v){v.classList.remove('in');void v.offsetWidth;v.classList.add('in')})}p.classList.toggle('act',on)});
     navBtns.forEach(function(b,i){b.classList.toggle('on',i===n);b.classList.toggle('done',i<n)});
-    var out=n>=6;if(out&&!outroEl.classList.contains('show'))outroEl.querySelectorAll('[data-n]').forEach(count);
+    var out=n>=NP;if(out&&!outroEl.classList.contains('show'))outroEl.querySelectorAll('[data-n]').forEach(count);
     outroEl.classList.toggle('show',out);
-    if(n>=0&&n<6){show(n);if(!still)hit(n)}
+    if(n>=0&&n<NP){show(n);if(!still)hit(n)}
   }
   function onScene(){
     if(!cine)return;
-    var r=sceneEl.getBoundingClientRect(),u=clamp(-r.top/innerHeight,0,U0+6*SEGU+OUT),n=u<U0?-1:u>=U0+6*SEGU?6:Math.floor((u-U0)/SEGU),o=clamp(1-u/(U0*.8),0,1);
+    var r=sceneEl.getBoundingClientRect(),u=clamp(-r.top/innerHeight,0,U0+NP*SEGU+OUT),n=u<U0?-1:u>=U0+NP*SEGU?NP:Math.floor((u-U0)/SEGU),o=clamp(1-u/(U0*.8),0,1);
     copyEl.style.opacity=o;copyEl.style.transform='translateY(calc(-50% - '+(u*90)+'px))';copyEl.style.pointerEvents=o<.3?'none':'';
     hintEl.style.opacity=o;boardEl.style.opacity=o;boardEl.style.pointerEvents=o<.3?'none':'';
-    navEl.style.opacity=n>=0&&n<6?1:u<U0?.55:0;
+    navEl.style.opacity=n>=0&&n<NP?1:u<U0?.55:0;
     root.classList.toggle('onscene',r.bottom>80);
     if(n!==idx)setIdx(n);
   }
@@ -949,7 +970,7 @@ footer a:hover{color:var(--ink)}
   }
   function layout(){
     var want=innerWidth>=1000&&innerHeight>=560&&!still;
-    if(want!==cine){cine=want;root.classList.toggle('cine',cine);sceneEl.style.height=cine?((U0+6*SEGU+OUT+1)*100)+'vh':'';if(!cine){root.classList.remove('onscene');idx=-1;panels.forEach(function(p){p.classList.remove('act');p.style.removeProperty('--s')});copyEl.style.cssText='';boardEl.style.cssText='';outroEl.classList.remove('show')}}
+    if(want!==cine){cine=want;root.classList.toggle('cine',cine);sceneEl.style.height=cine?((U0+NP*SEGU+OUT+1)*100)+'vh':'';if(!cine){root.classList.remove('onscene');idx=-1;panels.forEach(function(p){p.classList.remove('act');p.style.removeProperty('--s')});copyEl.style.cssText='';boardEl.style.cssText='';outroEl.classList.remove('show')}}
     if(cine){var avail=innerHeight-66-64;panels.forEach(function(p){p.style.setProperty('--s',Math.min(1,avail/p.offsetHeight).toFixed(3))})}
     size();onScene();
   }
@@ -965,7 +986,7 @@ footer a:hover{color:var(--ink)}
     if(h!==hov){hov=h;$('sticky').style.cursor=h>=0?'pointer':'';if(h>=0&&(idx<0||!cine)){show(h);if(!still)hit(h)}}
   },{passive:true});
   $('sticky').addEventListener('click',function(e){if(hov<0||e.target.closest('a,button,.card'))return;if(cine)goTo(hov);else{var el=$(PF[hov].id);el&&el.scrollIntoView({behavior:still?'auto':'smooth',block:'center'})}});
-  setInterval(function(){if(still||d.hidden||!seen||hov>=0)return;if(!cine||idx<0){var n=(auto+1)%6;show(n);hit(n)}else if(idx<6&&!ball)hit(idx)},3100);
+  setInterval(function(){if(still||d.hidden||!seen||hov>=0)return;if(!cine||idx<0){var n=(auto+1)%NP;show(n);hit(n)}else if(idx<NP&&!ball)hit(idx)},3100);
   addEventListener('resize',layout);addEventListener('scroll',onScene,{passive:true});d.addEventListener('visibilitychange',sync);
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting;sync()}).observe(sceneEl);
   layout();show(0);sync();
